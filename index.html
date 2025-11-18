@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar__container">
+        <a href="#" class="navbar__logo">
+          <div class="navbar__logo-badge">JS</div>
+          <span>JavaScript Lab</span>
+        </a>
+        <ul class="navbar__menu">
+          <li><a href="#" class="navbar__link active">Inicio</a></li>
+          <li><a href="#javascript" class="navbar__link">JavaScript</a></li>
+          <li><a href="#ajax" class="navbar__link">AJAX</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="page">
+      <header class="header">
+        <h1 class="header__title">JavaScript</h1>
+        <p class="header__subtitle">
+          Ejercicios para practicar desarrollo web con JavaScript.
+        </p>
+      </header>
+
+      <main class="main">
+        <!-- Sección JavaScript -->
+        <section class="section" id="javascript">
+          <h2 class="section__title">Ejercicios JavaScript</h2>
+          <p class="section__subtitle">Ejercicios de lógica de programación.</p>
+
+          <div class="cards-grid">
+            <!-- Palíndromo -->
+            <article class="card">
+              <h3 class="card__title">JS 1 · Palíndromo</h3>
+              <p class="card__description">
+                Escribe una cadena y comprueba si es un palíndromo.
+              </p>
+              <label class="field">
+                <span class="field__label">Texto</span>
+                <input
+                  id="palindromeInput"
+                  type="text"
+                  class="field__input"
+                  placeholder="Ej. Anita lava la tina"
+                />
+              </label>
+              <button id="palindromeBtn" class="btn">
+                Comprobar palíndromo
+              </button>
+              <div id="palindromeResult" class="output"></div>
+            </article>
+
+            <!-- Número mayor -->
+            <article class="card">
+              <h3 class="card__title">JS 2 · Número mayor</h3>
+              <p class="card__description">
+                Introduce dos números y muestra cuál es el mayor, o si son
+                iguales.
+              </p>
+              <div class="field-group field-group--two">
+                <label class="field">
+                  <span class="field__label">Número 1</span>
+                  <input id="num1" type="number" class="field__input" />
+                </label>
+                <label class="field">
+                  <span class="field__label">Número 2</span>
+                  <input id="num2" type="number" class="field__input" />
+                </label>
+              </div>
+              <button id="compareBtn" class="btn">Comparar</button>
+              <div id="compareResult" class="output"></div>
+            </article>
+
+            <!-- Vocales que aparecen -->
+            <article class="card">
+              <h3 class="card__title">JS 3 · Vocales presentes</h3>
+              <p class="card__description">
+                Escribe una frase y muestra qué vocales aparecen en ella.
+              </p>
+              <label class="field">
+                <span class="field__label">Frase</span>
+                <textarea
+                  id="vowelsPhrase"
+                  class="field__textarea"
+                  rows="3"
+                  placeholder="Escribe una frase..."
+                ></textarea>
+              </label>
+              <button id="vowelsBtn" class="btn">
+                Mostrar vocales presentes
+              </button>
+              <div id="vowelsResult" class="output"></div>
+            </article>
+
+            <!-- Conteo de vocales -->
+            <article class="card">
+              <h3 class="card__title">JS 4 · Conteo de vocales</h3>
+              <p class="card__description">
+                Escribe una frase y cuenta cuántas veces aparece cada vocal.
+              </p>
+              <label class="field">
+                <span class="field__label">Frase</span>
+                <textarea
+                  id="vowelCountPhrase"
+                  class="field__textarea"
+                  rows="3"
+                  placeholder="Escribe una frase..."
+                ></textarea>
+              </label>
+              <button id="vowelCountBtn" class="btn">Contar vocales</button>
+              <div id="vowelCountResult" class="output output--mono"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Sección AJAX -->
+        <section class="section" id="ajax">
+          <h2 class="section__title">Ejercicios AJAX</h2>
+          <p class="section__subtitle">
+            Realiza una petición AJAX a la URL indicada y muestra el contenido,
+            estados, cabeceras y código de respuesta.
+          </p>
+
+          <article class="card card--wide">
+            <h3 class="card__title">AJAX · Visor de respuestas HTTP</h3>
+
+            <!-- URL + botón -->
+            <div class="field-group">
+              <label class="field field--flex">
+                <span class="field__label"
+                  >URL a solicitar o intenta con:
+                  https://jsonplaceholder.typicode.com/todos/1
+                </span>
+                <input
+                  id="urlInput"
+                  type="text"
+                  class="field__input"
+                  placeholder="https://jsonplaceholder.typicode.com/todos/1"
+                />
+              </label>
+              <button id="showContentBtn" class="btn btn--accent">
+                Mostrar contenidos (AJAX)
+              </button>
+            </div>
+
+            <!-- Estados -->
+            <div class="status-grid">
+              <div class="status-card">
+                <h4 class="status-card__title">Estado de la petición</h4>
+                <div id="requestState" class="output output--small">
+                  Sin iniciar
+                </div>
+              </div>
+              <div class="status-card">
+                <h4 class="status-card__title">Código de estado</h4>
+                <div id="statusCode" class="output output--small">—</div>
+              </div>
+            </div>
+
+            <!-- Contenido -->
+            <div class="panel">
+              <h4 class="panel__title">Contenidos (responseText)</h4>
+              <pre id="responseContent" class="panel__body panel__body--scroll">
+Sin datos todavía.</pre
+              >
+            </div>
+
+            <!-- Cabeceras -->
+            <div class="panel">
+              <h4 class="panel__title">Cabeceras HTTP de la respuesta</h4>
+              <pre id="responseHeaders" class="panel__body panel__body--scroll">
+Sin cabeceras todavía.</pre
+              >
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__container">
+          <h2 class="footer__title">Recursos y Enlaces</h2>
+          <div class="footer__grid">
+            <div class="footer__section">
+              <h3>Ejercicios</h3>
+              <ul class="footer__links">
+                <li><a href="#js1" class="footer__link">Palíndromo</a></li>
+                <li><a href="#js2" class="footer__link">Número Mayor</a></li>
+                <li><a href="#js3" class="footer__link">Vocales</a></li>
+                <li><a href="#js4" class="footer__link">Conteo Vocales</a></li>
+              </ul>
+            </div>
+            <div class="footer__section">
+              <h3>AJAX</h3>
+              <ul class="footer__links">
+                <li><a href="#ajax" class="footer__link">Visor HTTP</a></li>
+                <li><a href="#" class="footer__link">Documentación</a></li>
+                <li><a href="#" class="footer__link">Ejemplos</a></li>
+              </ul>
+            </div>
+            <div class="footer__section">
+              <h3>Recursos</h3>
+              <ul class="footer__links">
+                <li><a href="#" class="footer__link">MDN Web Docs</a></li>
+                <li><a href="#" class="footer__link">JavaScript.info</a></li>
+                <li><a href="#" class="footer__link">DevTools</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer__bottom">
+            <p class="footer__text">
+              © 2025 Laboratorio JavaScript & AJAX · Desarrollo de Aplicaciones
+              en Red
+            </p>
+            <span class="footer__tag">v1.0</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
